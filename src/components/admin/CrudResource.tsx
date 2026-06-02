@@ -39,12 +39,12 @@ export function CrudResource({
     },
   });
 
-  async function save(values: Record<string, unknown>) {
-    const payload = { ...values };
+  async function save(values: Record<string, unknown>): Promise<void> {
+    const payload: Record<string, unknown> = { ...values };
     // parse json fields
     for (const f of fields) {
       if (f.type === "json" && typeof payload[f.key] === "string") {
-        try { payload[f.key] = JSON.parse(payload[f.key] as string || "[]"); }
+        try { payload[f.key] = JSON.parse((payload[f.key] as string) || "[]"); }
         catch { toast.error(`Invalid JSON in ${f.label}`); return; }
       }
       if (f.type === "number" && payload[f.key] !== "" && payload[f.key] != null) {
@@ -53,13 +53,19 @@ export function CrudResource({
       if (payload[f.key] === "") payload[f.key] = null;
     }
 
+    // Supabase typed client requires per-table inserts; cast to any since fields are user-driven.
+    const db = supabase.from(table) as unknown as {
+      update: (v: Record<string, unknown>) => { eq: (k: string, v: string) => Promise<{ error: { message: string } | null }> };
+      insert: (v: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
+    };
+
     if (editing) {
-      const { error } = await supabase.from(table).update(payload).eq("id", editing.id);
-      if (error) return toast.error(error.message);
+      const { error } = await db.update(payload).eq("id", editing.id);
+      if (error) { toast.error(error.message); return; }
       toast.success("Updated");
     } else {
-      const { error } = await supabase.from(table).insert(payload);
-      if (error) return toast.error(error.message);
+      const { error } = await db.insert(payload);
+      if (error) { toast.error(error.message); return; }
       toast.success("Created");
     }
     setOpen(false); setEditing(null);
