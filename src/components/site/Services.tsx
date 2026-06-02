@@ -1,0 +1,53 @@
+import { motion } from "framer-motion";
+import {
+  Heart, Film, Briefcase, Video, CalendarCheck,
+  Plane, Radio, Sparkles, ArrowUpRight
+} from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
+
+const services = [
+  { icon: Heart, title: "Wedding Photography", desc: "Documentary-led wedding imagery that honors the quiet, telling moments." },
+  { icon: Film, title: "Wedding Videography", desc: "Cinematic films edited with the rhythm of feature cinema." },
+  { icon: Briefcase, title: "Corporate Photography", desc: "Editorial portraits and event coverage for global brands." },
+  { icon: Video, title: "Corporate Videography", desc: "Brand films, executive interviews and product launches." },
+  { icon: CalendarCheck, title: "Event Coverage", desc: "Full event documentation — from gala dinners to summits." },
+  { icon: Plane, title: "Drone Services", desc: "Licensed aerial cinematography for landscapes and venues." },
+  { icon: Radio, title: "Livestream Production", desc: "Multi-cam livestreams with broadcast-grade direction." },
+  { icon: Sparkles, title: "Social Content", desc: "Vertical-first reels and stills designed for the feed." },
+];
+
+export function Services() {
+  return (
+    <section id="services" className="relative py-28 md:py-40 px-6 md:px-12 bg-card">
+      <div className="max-w-[1400px] mx-auto">
+        <SectionHeading
+          eyebrow="What We Offer"
+          title={<>A full atelier of <span className="italic font-light text-gradient-gold">visual craft</span>.</>}
+          description="Eight disciplines, one team. Each engagement is bespoke — scoped, art-directed and delivered to international standards."
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border mt-16 md:mt-24 border border-border">
+          {services.map((s, i) => (
+            <motion.a
+              key={s.title}
+              href="#contact"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.7, delay: i * 0.05 }}
+              className="group relative bg-card p-8 md:p-10 hover:bg-background transition-colors duration-500"
+            >
+              <s.icon className="text-gold mb-8" size={28} strokeWidth={1.25} />
+              <h3 className="font-display text-xl md:text-2xl leading-snug mb-3">{s.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">{s.desc}</p>
+              <div className="flex items-center gap-2 text-[11px] tracking-widest-luxe uppercase text-gold opacity-70 group-hover:opacity-100 transition-opacity">
+                Learn more
+                <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
