@@ -3,13 +3,13 @@ import { useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { LogOut, ArrowLeft } from "lucide-react";
 
-const tabs = [
+const tabs: { to: string; label: string; exact?: boolean }[] = [
   { to: "/admin", label: "Dashboard", exact: true },
   { to: "/admin/projects", label: "Projects" },
   { to: "/admin/services", label: "Services" },
   { to: "/admin/testimonials", label: "Testimonials" },
   { to: "/admin/inquiries", label: "Inquiries" },
-] as const;
+];
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin — Kibali Pictures" }] }),
