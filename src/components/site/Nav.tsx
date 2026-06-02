@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 
 const links = [
   { to: "/", label: "Home" },
-  { to: "/#work", label: "Portfolio" },
-  { to: "/#services", label: "Services" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/services", label: "Services" },
   { to: "/#about", label: "About" },
   { to: "/#contact", label: "Contact" },
 ];

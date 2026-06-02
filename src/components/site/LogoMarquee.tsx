@@ -11,23 +11,17 @@ export function LogoMarquee() {
         Trusted by leading brands
       </p>
       <div className="relative">
-        <div className="flex gap-16 animate-[marquee_40s_linear_infinite] whitespace-nowrap">
+        <div className="flex gap-16 animate-marquee whitespace-nowrap w-max">
           {[...brands, ...brands].map((b, i) => (
             <span
               key={i}
-              className="font-display text-2xl md:text-3xl tracking-[0.2em] text-muted-foreground/50 hover:text-gold transition-colors"
+              className="font-display text-2xl md:text-3xl tracking-[0.2em] text-muted-foreground/40 hover:text-gold transition-colors"
             >
               {b}
             </span>
           ))}
         </div>
       </div>
-      <style>{`
-        @keyframes marquee {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-      `}</style>
     </section>
   );
 }
