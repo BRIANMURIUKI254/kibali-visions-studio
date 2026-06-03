@@ -7,8 +7,9 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/portfolio", label: "Portfolio" },
   { to: "/services", label: "Services" },
-  { to: "/#about", label: "About" },
-  { to: "/#contact", label: "Contact" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export function Nav() {
@@ -37,23 +38,25 @@ export function Nav() {
           <span className="text-gold text-xs tracking-widest-luxe uppercase">Pictures</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden md:flex items-center gap-8">
           {links.map((l) => (
-            <a
+            <Link
               key={l.to}
-              href={l.to}
+              to={l.to}
               className="text-xs uppercase tracking-widest-luxe text-muted-foreground hover:text-gold transition-colors duration-300"
+              activeProps={{ className: "text-gold" }}
+              activeOptions={{ exact: l.to === "/" }}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden md:flex items-center gap-5">
-          <a href="#" aria-label="Instagram" className="text-muted-foreground hover:text-gold transition-colors">
+          <a href="https://instagram.com" aria-label="Instagram" className="text-muted-foreground hover:text-gold transition-colors">
             <Instagram size={18} />
           </a>
-          <a href="#" aria-label="Facebook" className="text-muted-foreground hover:text-gold transition-colors">
+          <a href="https://facebook.com" aria-label="Facebook" className="text-muted-foreground hover:text-gold transition-colors">
             <Facebook size={18} />
           </a>
         </div>
@@ -71,14 +74,14 @@ export function Nav() {
         <div className="md:hidden glass mt-3 mx-6 rounded">
           <div className="flex flex-col p-6 gap-5">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.to}
-                href={l.to}
+                to={l.to}
                 onClick={() => setOpen(false)}
                 className="text-sm uppercase tracking-widest-luxe text-muted-foreground hover:text-gold"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
