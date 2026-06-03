@@ -7,12 +7,18 @@ const tabs: { to: string; label: string; exact?: boolean }[] = [
   { to: "/admin", label: "Dashboard", exact: true },
   { to: "/admin/projects", label: "Projects" },
   { to: "/admin/services", label: "Services" },
+  { to: "/admin/pricing", label: "Pricing" },
   { to: "/admin/testimonials", label: "Testimonials" },
   { to: "/admin/inquiries", label: "Inquiries" },
 ];
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin — Kibali Pictures" }] }),
+  head: () => ({
+    meta: [
+      { title: "Admin — Kibali Pictures" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: AdminLayout,
 });
 
