@@ -1,93 +1,144 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import heroImg from "@/assets/hero-portrait.jpg";
+import { useEffect, useState } from "react";
+import hero1 from "@/assets/hero-1.jpg";
+import hero2 from "@/assets/hero-2.jpg";
+import hero3 from "@/assets/hero-3.jpg";
+import hero4 from "@/assets/hero-4.jpg";
+
+const slides = [
+  {
+    src: hero1,
+    eyebrow: "Wedding Films",
+    line1: "Capturing Stories.",
+    accent: "Creating",
+    line2: "Timeless Memories.",
+  },
+  {
+    src: hero2,
+    eyebrow: "Cinematic Coverage",
+    line1: "Every Frame.",
+    accent: "Crafted",
+    line2: "With Intention.",
+  },
+  {
+    src: hero3,
+    eyebrow: "Aerial & Destination",
+    line1: "From The Sky.",
+    accent: "Stunning",
+    line2: "From The Heart.",
+  },
+  {
+    src: hero4,
+    eyebrow: "Editorial Portraits",
+    line1: "Light. Shadow.",
+    accent: "Elegance",
+    line2: "Made Eternal.",
+  },
+];
 
 export function Hero() {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setIdx((i) => (i + 1) % slides.length), 6500);
+    return () => clearInterval(t);
+  }, []);
+
+  const current = slides[idx];
+
   return (
     <section className="relative h-screen min-h-[680px] w-full overflow-hidden">
-      {/* Background */}
-      <motion.div
-        initial={{ scale: 1.15 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 2.4, ease: [0.2, 0.8, 0.2, 1] }}
-        className="absolute inset-0"
-      >
-        <img
-          src={heroImg}
-          alt="Cinematic portrait by Kibali Pictures"
-          width={1920}
-          height={1280}
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Cinematic overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/35 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-background/40" />
-      </motion.div>
-
-      {/* Content */}
-      <div className="relative z-10 h-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-center">
+      <AnimatePresence mode="sync">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="max-w-2xl"
+          key={idx}
+          initial={{ opacity: 0, scale: 1.15 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.6, ease: [0.2, 0.8, 0.2, 1] }}
+          className="absolute inset-0"
         >
-          <div className="flex items-center gap-3 mb-8">
-            <span className="h-px w-12 bg-gold" />
-            <span className="text-gold text-xs tracking-widest-luxe uppercase">
-              Cinematic Storytellers
-            </span>
-          </div>
-
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-foreground">
-            Capturing Stories.
-            <br />
-            <span className="italic font-light text-gradient-gold">Creating</span>
-            <br />
-            Timeless Memories.
-          </h1>
-
-          <p className="mt-8 text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
-            Luxury photography & cinematic videography for weddings, brands, events,
-            and corporate experiences.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-3 bg-gold text-gold-foreground px-7 py-4 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors duration-500"
-            >
-              View Portfolio
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-3 border border-foreground/30 text-foreground px-7 py-4 text-xs tracking-widest-luxe uppercase hover:border-gold hover:text-gold transition-colors duration-500"
-            >
-              Book Consultation
-            </a>
-          </div>
+          <img
+            src={current.src}
+            alt={current.eyebrow}
+            width={1920}
+            height={1280}
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-background/40" />
         </motion.div>
+      </AnimatePresence>
+
+      <div className="relative z-10 h-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            className="max-w-2xl"
+          >
+            <div className="flex items-center gap-3 mb-8">
+              <span className="h-px w-12 bg-gold" />
+              <span className="text-gold text-xs tracking-widest-luxe uppercase">
+                {current.eyebrow}
+              </span>
+            </div>
+
+            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-foreground">
+              {current.line1}
+              <br />
+              <span className="italic font-light text-gradient-gold">{current.accent}</span>
+              <br />
+              {current.line2}
+            </h1>
+
+            <p className="mt-8 text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
+              Luxury photography & cinematic videography for weddings, brands, events
+              and corporate experiences.
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="/portfolio"
+                className="group inline-flex items-center gap-3 bg-gold text-gold-foreground px-7 py-4 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors duration-500"
+              >
+                View Portfolio
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              </a>
+              <a
+                href="/services"
+                className="group inline-flex items-center gap-3 border border-foreground/30 text-foreground px-7 py-4 text-xs tracking-widest-luxe uppercase hover:border-gold hover:text-gold transition-colors duration-500"
+              >
+                Our Services
+              </a>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-10"
-      >
-        <span className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">
-          Scroll
+      {/* Slide indicators */}
+      <div className="absolute bottom-10 left-6 md:left-12 z-10 flex items-center gap-3">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setIdx(i)}
+            aria-label={`Slide ${i + 1}`}
+            className="group relative h-px w-12 bg-foreground/20 overflow-hidden"
+          >
+            <span
+              className={`absolute inset-0 bg-gold origin-left transition-transform duration-500 ${
+                i === idx ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
+              }`}
+            />
+          </button>
+        ))}
+        <span className="ml-3 text-[10px] tracking-widest-luxe uppercase text-muted-foreground">
+          {String(idx + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
         </span>
-        <div className="h-12 w-px bg-gradient-to-b from-gold to-transparent relative overflow-hidden">
-          <motion.div
-            animate={{ y: ["0%", "100%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-0 h-4 w-px bg-gold"
-          />
-        </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

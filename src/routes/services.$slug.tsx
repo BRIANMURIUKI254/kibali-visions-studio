@@ -34,7 +34,7 @@ function ServiceDetail() {
     },
   });
 
-  if (isLoading || !service) return <div className="min-h-screen bg-background" />;
+  if (isLoading || !service) return <div className="min-h-screen bg-background flex items-center justify-center text-muted-foreground text-xs tracking-widest-luxe uppercase">Loading…</div>;
 
   const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon_name] ?? Icons.Sparkles;
   const packages: Package[] = Array.isArray(service.packages) ? (service.packages as unknown as Package[]) : [];
@@ -123,8 +123,7 @@ function ServiceDetail() {
           <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <h3 className="font-display text-3xl md:text-4xl">Ready to begin?</h3>
             <Link
-              to="/"
-              hash="contact"
+              to="/contact"
               className="group inline-flex items-center gap-3 bg-gold text-gold-foreground px-7 py-4 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors w-fit"
             >
               Book Consultation

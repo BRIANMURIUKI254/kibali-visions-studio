@@ -3,27 +3,31 @@ import { Pencil, Trash2, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { SingleImageInput, MultiImageInput } from "./ImageUploader";
 
 export type FieldDef = {
   key: string;
   label: string;
-  type?: "text" | "textarea" | "number" | "boolean" | "json" | "date" | "email";
+  type?: "text" | "textarea" | "number" | "boolean" | "json" | "date" | "email" | "image" | "images";
   placeholder?: string;
   required?: boolean;
+  help?: string;
 };
 
-export type CrudTable = "projects" | "services" | "testimonials";
+export type CrudTable = "projects" | "services" | "testimonials" | "pricing_plans";
 
 type Row = Record<string, unknown> & { id: string };
 
 export function CrudResource({
-  table, title, fields, listColumns, defaultSort = "sort_order",
+  table, title, fields, listColumns, defaultSort = "sort_order", folderKey,
 }: {
   table: CrudTable;
   title: string;
   fields: FieldDef[];
   listColumns: { key: string; label: string }[];
   defaultSort?: string;
+  /** Field key used to derive the storage folder name (usually "slug" or "title"). */
+  folderKey?: string;
 }) {
   const qc = useQueryClient();
   const [editing, setEditing] = useState<Row | null>(null);
@@ -41,9 +45,8 @@ export function CrudResource({
 
   async function save(values: Record<string, unknown>): Promise<void> {
     const payload: Record<string, unknown> = { ...values };
-    // parse json fields
     for (const f of fields) {
-      if (f.type === "json" && typeof payload[f.key] === "string") {
+      if ((f.type === "json" || f.type === "images") && typeof payload[f.key] === "string") {
         try { payload[f.key] = JSON.parse((payload[f.key] as string) || "[]"); }
         catch { toast.error(`Invalid JSON in ${f.label}`); return; }
       }
@@ -53,7 +56,6 @@ export function CrudResource({
       if (payload[f.key] === "") payload[f.key] = null;
     }
 
-    // Supabase typed client requires per-table inserts; cast to any since fields are user-driven.
     const db = supabase.from(table) as unknown as {
       update: (v: Record<string, unknown>) => { eq: (k: string, v: string) => Promise<{ error: { message: string } | null }> };
       insert: (v: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
@@ -137,6 +139,7 @@ export function CrudResource({
           title={editing ? `Edit ${title.slice(0, -1)}` : `New ${title.slice(0, -1)}`}
           fields={fields}
           initial={editing ?? undefined}
+          folderKey={folderKey}
           onCancel={() => { setOpen(false); setEditing(null); }}
           onSave={save}
         />
@@ -148,17 +151,19 @@ export function CrudResource({
 function formatCell(v: unknown): ReactNode {
   if (v == null || v === "") return <span className="text-muted-foreground/50">—</span>;
   if (typeof v === "boolean") return v ? <span className="text-gold">✓</span> : <span className="text-muted-foreground/50">·</span>;
+  if (Array.isArray(v)) return <span className="text-muted-foreground/60 text-xs">{v.length} item(s)</span>;
   if (typeof v === "object") return <span className="text-muted-foreground/60 text-xs">[json]</span>;
   const s = String(v);
   return s.length > 60 ? s.slice(0, 60) + "…" : s;
 }
 
 function EditorDrawer({
-  title, fields, initial, onCancel, onSave,
+  title, fields, initial, folderKey, onCancel, onSave,
 }: {
   title: string;
   fields: FieldDef[];
   initial?: Record<string, unknown>;
+  folderKey?: string;
   onCancel: () => void;
   onSave: (values: Record<string, unknown>) => void | Promise<void>;
 }) {
@@ -167,12 +172,16 @@ function EditorDrawer({
     for (const f of fields) {
       let raw = initial?.[f.key];
       if (raw === undefined || raw === null) raw = f.type === "boolean" ? false : "";
-      if (f.type === "json" && typeof raw !== "string") raw = JSON.stringify(raw, null, 2);
+      if ((f.type === "json" || f.type === "images") && typeof raw !== "string") {
+        raw = JSON.stringify(raw, null, 2);
+      }
       v[f.key] = raw;
     }
     return v;
   });
   const [busy, setBusy] = useState(false);
+
+  const folder = folderKey ? String(values[folderKey] ?? "") : "";
 
   return (
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur flex items-stretch justify-end" onClick={onCancel}>
@@ -196,7 +205,20 @@ function EditorDrawer({
               <label className="block text-[10px] tracking-widest-luxe uppercase text-muted-foreground mb-2">
                 {f.label}{f.required && <span className="text-gold ml-1">*</span>}
               </label>
-              {f.type === "textarea" || f.type === "json" ? (
+              {f.help && <p className="text-xs text-muted-foreground mb-2">{f.help}</p>}
+              {f.type === "image" ? (
+                <SingleImageInput
+                  value={(values[f.key] as string) ?? ""}
+                  onChange={(v) => setValues((s) => ({ ...s, [f.key]: v }))}
+                  folder={folder}
+                />
+              ) : f.type === "images" ? (
+                <MultiImageInput
+                  value={(values[f.key] as string) ?? "[]"}
+                  onChange={(v) => setValues((s) => ({ ...s, [f.key]: v }))}
+                  folder={folder}
+                />
+              ) : f.type === "textarea" || f.type === "json" ? (
                 <textarea
                   required={f.required}
                   rows={f.type === "json" ? 8 : 4}

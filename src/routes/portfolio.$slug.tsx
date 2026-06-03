@@ -36,7 +36,7 @@ function ProjectPage() {
   });
 
   if (isLoading || !project) {
-    return <div className="min-h-screen bg-background" />;
+    return <div className="min-h-screen bg-background flex items-center justify-center text-muted-foreground text-xs tracking-widest-luxe uppercase">Loading…</div>;
   }
 
   const gallery = Array.isArray(project.gallery_urls) ? (project.gallery_urls as string[]) : [];
