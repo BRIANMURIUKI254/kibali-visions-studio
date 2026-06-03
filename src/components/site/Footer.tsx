@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, Youtube } from "lucide-react";
 
 export function Footer() {
@@ -24,9 +25,23 @@ export function Footer() {
             </form>
           </div>
 
-          <FooterCol title="Studio" links={["About", "Journal", "Careers", "Press"]} />
-          <FooterCol title="Services" links={["Weddings", "Corporate", "Brand Films", "Aerial"]} />
-          <FooterCol title="Contact" links={["studio@kibalipictures.com", "+1 (555) 010-0420", "Atelier 9, Paris"]} />
+          <FooterCol title="Studio" links={[
+            { label: "About", to: "/about" },
+            { label: "Portfolio", to: "/portfolio" },
+            { label: "Pricing", to: "/pricing" },
+            { label: "Contact", to: "/contact" },
+          ]} />
+          <FooterCol title="Services" links={[
+            { label: "Weddings", to: "/services" },
+            { label: "Corporate", to: "/services" },
+            { label: "Brand Films", to: "/services" },
+            { label: "Aerial", to: "/services" },
+          ]} />
+          <FooterCol title="Contact" links={[
+            { label: "studio@kibalipictures.com", to: "/contact" },
+            { label: "+1 (555) 010-0420", to: "/contact" },
+            { label: "Atelier 9, Paris", to: "/contact" },
+          ]} />
         </div>
 
         <div className="mt-20 pt-8 border-t border-border flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -34,9 +49,9 @@ export function Footer() {
             © {new Date().getFullYear()} Kibali Pictures — All rights reserved
           </p>
           <div className="flex items-center gap-5">
-            <a href="#" aria-label="Instagram" className="text-muted-foreground hover:text-gold transition-colors"><Instagram size={16} /></a>
-            <a href="#" aria-label="Facebook" className="text-muted-foreground hover:text-gold transition-colors"><Facebook size={16} /></a>
-            <a href="#" aria-label="YouTube" className="text-muted-foreground hover:text-gold transition-colors"><Youtube size={16} /></a>
+            <a href="https://instagram.com" aria-label="Instagram" className="text-muted-foreground hover:text-gold transition-colors"><Instagram size={16} /></a>
+            <a href="https://facebook.com" aria-label="Facebook" className="text-muted-foreground hover:text-gold transition-colors"><Facebook size={16} /></a>
+            <a href="https://youtube.com" aria-label="YouTube" className="text-muted-foreground hover:text-gold transition-colors"><Youtube size={16} /></a>
           </div>
         </div>
       </div>
@@ -44,14 +59,14 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: string[] }) {
+function FooterCol({ title, links }: { title: string; links: { label: string; to: string }[] }) {
   return (
     <div className="md:col-span-2">
       <h4 className="font-display text-sm text-gold mb-5 tracking-wide">{title}</h4>
       <ul className="space-y-3">
-        {links.map((l) => (
-          <li key={l}>
-            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">{l}</a>
+        {links.map((l, i) => (
+          <li key={i}>
+            <Link to={l.to} className="text-sm text-muted-foreground hover:text-foreground transition-colors">{l.label}</Link>
           </li>
         ))}
       </ul>
