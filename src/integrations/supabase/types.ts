@@ -53,6 +53,54 @@ export type Database = {
         }
         Relationships: []
       }
+      pricing_plans: {
+        Row: {
+          billing_note: string | null
+          category: string | null
+          created_at: string
+          cta_label: string | null
+          features: Json
+          highlight: boolean
+          id: string
+          name: string
+          price: string
+          published: boolean
+          sort_order: number
+          tagline: string | null
+          updated_at: string
+        }
+        Insert: {
+          billing_note?: string | null
+          category?: string | null
+          created_at?: string
+          cta_label?: string | null
+          features?: Json
+          highlight?: boolean
+          id?: string
+          name: string
+          price: string
+          published?: boolean
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+        }
+        Update: {
+          billing_note?: string | null
+          category?: string | null
+          created_at?: string
+          cta_label?: string | null
+          features?: Json
+          highlight?: boolean
+          id?: string
+          name?: string
+          price?: string
+          published?: boolean
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
           category: string
