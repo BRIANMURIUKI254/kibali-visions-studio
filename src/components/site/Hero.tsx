@@ -1,39 +1,36 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import hero1 from "@/assets/hero-1.jpg";
-import hero2 from "@/assets/hero-2.jpg";
-import hero3 from "@/assets/hero-3.jpg";
-import hero4 from "@/assets/hero-4.jpg";
 
+// Real, human-photographed editorial imagery (Unsplash CDN).
 const slides = [
   {
-    src: hero1,
+    src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80",
     eyebrow: "Wedding Films",
     line1: "Capturing Stories.",
     accent: "Creating",
     line2: "Timeless Memories.",
   },
   {
-    src: hero2,
+    src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=2000&q=80",
     eyebrow: "Cinematic Coverage",
     line1: "Every Frame.",
     accent: "Crafted",
     line2: "With Intention.",
   },
   {
-    src: hero3,
-    eyebrow: "Aerial & Destination",
-    line1: "From The Sky.",
-    accent: "Stunning",
-    line2: "From The Heart.",
-  },
-  {
-    src: hero4,
+    src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=2000&q=80",
     eyebrow: "Editorial Portraits",
     line1: "Light. Shadow.",
     accent: "Elegance",
     line2: "Made Eternal.",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=2000&q=80",
+    eyebrow: "Destination Weddings",
+    line1: "Across Continents.",
+    accent: "Crafted",
+    line2: "For Forever.",
   },
 ];
 
@@ -48,7 +45,7 @@ export function Hero() {
   const current = slides[idx];
 
   return (
-    <section className="relative h-screen min-h-[680px] w-full overflow-hidden">
+    <section className="relative h-screen w-full overflow-hidden">
       <AnimatePresence mode="sync">
         <motion.div
           key={idx}
