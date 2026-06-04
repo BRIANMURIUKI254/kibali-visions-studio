@@ -1,19 +1,19 @@
 import { motion } from "framer-motion";
 import {
-  Heart, Film, Briefcase, Video, CalendarCheck,
-  Plane, Radio, Sparkles, ArrowUpRight
+  Camera, Clapperboard, Building2, Film, CalendarRange,
+  Plane, Radio, Instagram, ArrowUpRight
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const services = [
-  { icon: Heart, title: "Wedding Photography", desc: "Documentary-led wedding imagery that honors the quiet, telling moments." },
-  { icon: Film, title: "Wedding Videography", desc: "Cinematic films edited with the rhythm of feature cinema." },
-  { icon: Briefcase, title: "Corporate Photography", desc: "Editorial portraits and event coverage for global brands." },
-  { icon: Video, title: "Corporate Videography", desc: "Brand films, executive interviews and product launches." },
-  { icon: CalendarCheck, title: "Event Coverage", desc: "Full event documentation — from gala dinners to summits." },
+  { icon: Camera, title: "Wedding Photography", desc: "Documentary-led wedding imagery that honors the quiet, telling moments." },
+  { icon: Clapperboard, title: "Wedding Videography", desc: "Cinematic films edited with the rhythm of feature cinema." },
+  { icon: Building2, title: "Corporate Photography", desc: "Editorial portraits and event coverage for global brands." },
+  { icon: Film, title: "Corporate Videography", desc: "Brand films, executive interviews and product launches." },
+  { icon: CalendarRange, title: "Event Coverage", desc: "Full event documentation — from gala dinners to summits." },
   { icon: Plane, title: "Drone Services", desc: "Licensed aerial cinematography for landscapes and venues." },
   { icon: Radio, title: "Livestream Production", desc: "Multi-cam livestreams with broadcast-grade direction." },
-  { icon: Sparkles, title: "Social Content", desc: "Vertical-first reels and stills designed for the feed." },
+  { icon: Instagram, title: "Social Content", desc: "Vertical-first reels and stills designed for the feed." },
 ];
 
 export function Services() {
