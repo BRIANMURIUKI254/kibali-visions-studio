@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
-import { ensureKibaliAdmin } from "@/lib/admin-bootstrap.functions";
 import { toast } from "sonner";
 import { ArrowLeft, Lock } from "lucide-react";
 
@@ -42,13 +41,34 @@ function LoginPage() {
 
     setBusy(true);
     try {
-      // Ensure the single admin account exists (server-side, idempotent).
-      await ensureKibaliAdmin();
+      // Plain POST route — avoids TanStack serverFn RPC putting encoded metadata in the URL.
+      const bootstrapRes = await fetch("/api/admin/bootstrap", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+      });
+      const bootstrapBody = (await bootstrapRes.json()) as { error?: string };
+      if (!bootstrapRes.ok) {
+        const msg = bootstrapBody.error ?? "Could not prepare admin account.";
+        if (msg.toLowerCase().includes("invalid api key")) {
+          throw new Error(
+            "Server Supabase key is invalid. In .env set SUPABASE_SERVICE_ROLE_KEY to only the service_role secret (no extra text before it).",
+          );
+        }
+        throw new Error(msg);
+      }
       const { error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
         password,
       });
-      if (error) throw error;
+      if (error) {
+        if (error.message.toLowerCase().includes("invalid api key")) {
+          throw new Error(
+            "Client Supabase key is invalid. Check VITE_SUPABASE_KEY matches the anon/publishable key for this project in the dashboard.",
+          );
+        }
+        throw error;
+      }
       toast.success("Welcome back.");
       navigate({ to: "/admin", replace: true });
     } catch (err) {
@@ -78,7 +98,13 @@ function LoginPage() {
 
         <form onSubmit={onSubmit} className="space-y-6">
           <Field label="Email" value={email} onChange={setEmail} type="email" required />
-          <Field label="Password" value={password} onChange={setPassword} type="password" required />
+          <Field
+            label="Password"
+            value={password}
+            onChange={setPassword}
+            type="password"
+            required
+          />
           <button
             type="submit"
             disabled={busy}
@@ -97,13 +123,23 @@ function LoginPage() {
 }
 
 function Field({
-  label, value, onChange, type = "text", required,
+  label,
+  value,
+  onChange,
+  type = "text",
+  required,
 }: {
-  label: string; value: string; onChange: (v: string) => void; type?: string; required?: boolean;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: string;
+  required?: boolean;
 }) {
   return (
     <label className="block">
-      <span className="block text-[10px] tracking-widest-luxe uppercase text-muted-foreground mb-2">{label}</span>
+      <span className="block text-[10px] tracking-widest-luxe uppercase text-muted-foreground mb-2">
+        {label}
+      </span>
       <input
         type={type}
         required={required}

@@ -10,14 +10,12 @@ const tabs: { to: string; label: string; exact?: boolean }[] = [
   { to: "/admin/pricing", label: "Pricing" },
   { to: "/admin/testimonials", label: "Testimonials" },
   { to: "/admin/inquiries", label: "Inquiries" },
+  { to: "/admin/settings", label: "Settings" },
 ];
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
-    meta: [
-      { title: "Admin — Kibali Pictures" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
+    meta: [{ title: "Admin — Kibali Pictures" }, { name: "robots", content: "noindex, nofollow" }],
   }),
   component: AdminLayout,
 });
@@ -44,12 +42,23 @@ function AdminLayout() {
             Signed in as <span className="text-foreground">{user.email}</span>.
           </p>
           <p className="text-muted-foreground text-sm mb-8 leading-relaxed">
-            Your account needs the <span className="text-gold">admin</span> or <span className="text-gold">editor</span> role.
-            An existing admin can grant it, or — if you are the first user — promote your account via the database.
+            Your account needs the <span className="text-gold">admin</span> or{" "}
+            <span className="text-gold">editor</span> role. An existing admin can grant it, or — if
+            you are the first user — promote your account via the database.
           </p>
           <div className="flex gap-3 justify-center">
-            <button onClick={() => signOut()} className="border border-border px-5 py-3 text-xs tracking-widest-luxe uppercase hover:border-gold hover:text-gold transition-colors">Sign Out</button>
-            <Link to="/" className="bg-gold text-gold-foreground px-5 py-3 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors">Back to Site</Link>
+            <button
+              onClick={() => signOut()}
+              className="border border-border px-5 py-3 text-xs tracking-widest-luxe uppercase hover:border-gold hover:text-gold transition-colors"
+            >
+              Sign Out
+            </button>
+            <Link
+              to="/"
+              className="bg-gold text-gold-foreground px-5 py-3 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors"
+            >
+              Back to Site
+            </Link>
           </div>
         </div>
       </div>
@@ -81,10 +90,16 @@ function AdminLayout() {
             </nav>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/" className="text-muted-foreground hover:text-gold text-xs flex items-center gap-2">
+            <Link
+              to="/"
+              className="text-muted-foreground hover:text-gold text-xs flex items-center gap-2"
+            >
               <ArrowLeft size={14} /> View site
             </Link>
-            <button onClick={() => signOut()} className="text-muted-foreground hover:text-gold text-xs flex items-center gap-2">
+            <button
+              onClick={() => signOut()}
+              className="text-muted-foreground hover:text-gold text-xs flex items-center gap-2"
+            >
               <LogOut size={14} /> Sign out
             </button>
           </div>
@@ -94,7 +109,11 @@ function AdminLayout() {
             {tabs.map((t) => {
               const active = t.exact ? path === t.to : path.startsWith(t.to);
               return (
-                <Link key={t.to} to={t.to} className={`text-[11px] tracking-widest-luxe uppercase ${active ? "text-gold" : "text-muted-foreground"}`}>
+                <Link
+                  key={t.to}
+                  to={t.to}
+                  className={`text-[11px] tracking-widest-luxe uppercase ${active ? "text-gold" : "text-muted-foreground"}`}
+                >
                   {t.label}
                 </Link>
               );

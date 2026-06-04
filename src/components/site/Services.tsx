@@ -1,19 +1,58 @@
 import { motion } from "framer-motion";
 import {
-  Camera, Clapperboard, Building2, Film, CalendarRange,
-  Plane, Radio, Instagram, ArrowUpRight
+  Camera,
+  Clapperboard,
+  Building2,
+  Film,
+  CalendarRange,
+  Plane,
+  Radio,
+  Instagram,
+  ArrowUpRight,
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
 const services = [
-  { icon: Camera, title: "Wedding Photography", desc: "Documentary-led wedding imagery that honors the quiet, telling moments." },
-  { icon: Clapperboard, title: "Wedding Videography", desc: "Cinematic films edited with the rhythm of feature cinema." },
-  { icon: Building2, title: "Corporate Photography", desc: "Editorial portraits and event coverage for global brands." },
-  { icon: Film, title: "Corporate Videography", desc: "Brand films, executive interviews and product launches." },
-  { icon: CalendarRange, title: "Event Coverage", desc: "Full event documentation — from gala dinners to summits." },
-  { icon: Plane, title: "Drone Services", desc: "Licensed aerial cinematography for landscapes and venues." },
-  { icon: Radio, title: "Livestream Production", desc: "Multi-cam livestreams with broadcast-grade direction." },
-  { icon: Instagram, title: "Social Content", desc: "Vertical-first reels and stills designed for the feed." },
+  {
+    icon: Camera,
+    title: "Wedding Photography",
+    desc: "Documentary-led wedding imagery that honors the quiet, telling moments.",
+  },
+  {
+    icon: Clapperboard,
+    title: "Wedding Videography",
+    desc: "Cinematic films edited with the rhythm of feature cinema.",
+  },
+  {
+    icon: Building2,
+    title: "Corporate Photography",
+    desc: "Editorial portraits and event coverage for global brands.",
+  },
+  {
+    icon: Film,
+    title: "Corporate Videography",
+    desc: "Brand films, executive interviews and product launches.",
+  },
+  {
+    icon: CalendarRange,
+    title: "Event Coverage",
+    desc: "Full event documentation — from gala dinners to summits.",
+  },
+  {
+    icon: Plane,
+    title: "Drone Services",
+    desc: "Licensed aerial cinematography for landscapes and venues.",
+  },
+  {
+    icon: Radio,
+    title: "Livestream Production",
+    desc: "Multi-cam livestreams with broadcast-grade direction.",
+  },
+  {
+    icon: Instagram,
+    title: "Social Content",
+    desc: "Vertical-first reels and stills designed for the feed.",
+  },
 ];
 
 export function Services() {
@@ -22,7 +61,12 @@ export function Services() {
       <div className="max-w-[1400px] mx-auto">
         <SectionHeading
           eyebrow="What We Offer"
-          title={<>A full atelier of <span className="italic font-light text-gradient-gold">visual craft</span>.</>}
+          title={
+            <>
+              A full atelier of{" "}
+              <span className="italic font-light text-gradient-gold">visual craft</span>.
+            </>
+          }
           description="Eight disciplines, one team. Each engagement is bespoke — scoped, art-directed and delivered to international standards."
         />
 
@@ -30,7 +74,7 @@ export function Services() {
           {services.map((s, i) => (
             <motion.a
               key={s.title}
-              href="#contact"
+              href="/contact"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
@@ -42,7 +86,10 @@ export function Services() {
               <p className="text-sm text-muted-foreground leading-relaxed mb-8">{s.desc}</p>
               <div className="flex items-center gap-2 text-[11px] tracking-widest-luxe uppercase text-gold opacity-70 group-hover:opacity-100 transition-opacity">
                 Learn more
-                <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </div>
             </motion.a>
           ))}

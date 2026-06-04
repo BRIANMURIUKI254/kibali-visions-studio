@@ -105,7 +105,8 @@ export function MultiImageInput({
     }
   }
 
-  const folderPath = [category, folder].filter(Boolean).join(" / ") || "(set category + folder first)";
+  const folderPath =
+    [category, folder].filter(Boolean).join(" / ") || "(set category + folder first)";
 
   return (
     <div className="space-y-4">
@@ -116,7 +117,13 @@ export function MultiImageInput({
         <label className="cursor-pointer inline-flex items-center gap-2 border border-border hover:border-gold hover:text-gold px-4 py-3 text-[10px] tracking-widest-luxe uppercase">
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
           Upload Photos
-          <input type="file" accept="image/*" multiple hidden onChange={(e) => pick(e.target.files)} />
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            onChange={(e) => pick(e.target.files)}
+          />
         </label>
       </div>
 
@@ -128,7 +135,10 @@ export function MultiImageInput({
       ) : (
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
           {urls.map((u, i) => (
-            <div key={`${u}-${i}`} className="relative aspect-square border border-border overflow-hidden bg-background group">
+            <div
+              key={`${u}-${i}`}
+              className="relative aspect-square border border-border overflow-hidden bg-background group"
+            >
               <img src={resolveImage(u)} alt="" className="w-full h-full object-cover" />
               <button
                 type="button"
@@ -143,7 +153,9 @@ export function MultiImageInput({
       )}
 
       <details className="text-xs">
-        <summary className="cursor-pointer text-muted-foreground hover:text-gold">Advanced — edit URL list as JSON</summary>
+        <summary className="cursor-pointer text-muted-foreground hover:text-gold">
+          Advanced — edit URL list as JSON
+        </summary>
         <textarea
           rows={4}
           value={value}

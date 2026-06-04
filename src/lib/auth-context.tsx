@@ -11,7 +11,10 @@ type AuthCtx = {
 };
 
 const Ctx = createContext<AuthCtx>({
-  user: null, session: null, isAdmin: false, loading: true,
+  user: null,
+  session: null,
+  isAdmin: false,
+  loading: true,
   signOut: async () => {},
 });
 
@@ -22,7 +25,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, sess) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_e, sess) => {
       setSession(sess);
       setUser(sess?.user ?? null);
       if (sess?.user) {
@@ -51,8 +56,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider
       value={{
-        user, session, isAdmin, loading,
-        signOut: async () => { await supabase.auth.signOut(); },
+        user,
+        session,
+        isAdmin,
+        loading,
+        signOut: async () => {
+          await supabase.auth.signOut();
+        },
       }}
     >
       {children}

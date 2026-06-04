@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CrudResource } from "@/components/admin/CrudResource";
+import { PROJECT_CATEGORIES } from "@/lib/project-categories";
 
 export const Route = createFileRoute("/admin/projects")({
   component: () => (
@@ -29,15 +30,21 @@ export const Route = createFileRoute("/admin/projects")({
         {
           key: "category",
           label: "Category",
+          type: "select",
           required: true,
-          placeholder: "Wedding · Corporate · Commercial · Drone · Portrait · Event · Fashion",
+          placeholder: "Choose category…",
+          options: [...PROJECT_CATEGORIES],
         },
         { key: "location", label: "Location" },
-        { key: "client", label: "Client" },
         { key: "date_text", label: "Date (display)" },
         { key: "description", label: "Description", type: "textarea" },
         { key: "cover_url", label: "Cover photo", type: "image", required: true },
-        { key: "gallery_urls", label: "Photo gallery (folder)", type: "images", help: "Upload many photos at once — they live in the project's folder." },
+        {
+          key: "gallery_urls",
+          label: "Photo gallery (folder)",
+          type: "images",
+          help: "Upload many photos at once — they live in the project's folder.",
+        },
         { key: "video_url", label: "Video embed URL (Vimeo/YouTube)" },
         { key: "featured", label: "Featured on homepage", type: "boolean" },
         { key: "published", label: "Published", type: "boolean" },

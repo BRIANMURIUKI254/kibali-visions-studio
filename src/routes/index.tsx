@@ -10,14 +10,19 @@ import { Footer } from "@/components/site/Footer";
 
 const SITE = "https://kibali-visions-studio.lovable.app";
 const TITLE = "Kibali Pictures — Luxury Wedding, Brand & Cinematic Videography";
-const DESC = "Award-winning luxury photography and cinematic videography studio. Wedding films, brand campaigns, corporate events, fashion editorials and aerial work for discerning clients worldwide.";
+const DESC =
+  "Award-winning luxury photography and cinematic videography studio. Wedding films, brand campaigns, corporate events, fashion editorials and aerial work for discerning clients worldwide.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
-      { name: "keywords", content: "luxury wedding photography, cinematic videography, wedding films, brand films, corporate videography, aerial drone, fashion photography, Kibali Pictures" },
+      {
+        name: "keywords",
+        content:
+          "luxury wedding photography, cinematic videography, wedding films, brand films, corporate videography, aerial drone, fashion photography, Kibali Pictures",
+      },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },

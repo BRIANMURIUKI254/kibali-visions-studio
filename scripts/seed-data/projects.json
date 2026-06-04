@@ -1,0 +1,126 @@
+[
+  {
+    "id": "ea0df711-592c-4125-a914-677c2df30337",
+    "slug": "aurelia-james-lake-como",
+    "title": "Aurelia & James",
+    "category": "Wedding",
+    "location": "Lake Como, Italy",
+    "description": "A three-day celebration on the shores of Lake Como — quiet morning prep, a candlelit ceremony at Villa del Balbianello, and a black-tie dinner under the stars.",
+    "cover_url": "/src/assets/work-wedding.jpg",
+    "gallery_urls": [
+      "/src/assets/work-wedding.jpg",
+      "/src/assets/work-portrait.jpg",
+      "/src/assets/work-drone.jpg"
+    ],
+    "video_url": null,
+    "client": "Whitlock Family",
+    "date_text": "June 2025",
+    "featured": true,
+    "published": true,
+    "sort_order": 1,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  },
+  {
+    "id": "6ff963d4-beea-4772-b18b-10678411d265",
+    "slug": "summit-keynote",
+    "title": "Pan-African Leadership Summit",
+    "category": "Corporate",
+    "location": "Nairobi, Kenya",
+    "description": "Three days, two stages, twelve speakers. Full event coverage, broadcast livestream, and a recap film that opened the following year's keynote.",
+    "cover_url": "/src/assets/work-corporate.jpg",
+    "gallery_urls": [
+      "/src/assets/work-corporate.jpg"
+    ],
+    "video_url": null,
+    "client": "Kasai Group",
+    "date_text": "March 2025",
+    "featured": true,
+    "published": true,
+    "sort_order": 2,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  },
+  {
+    "id": "dfda5ff4-5d9f-467e-9849-3b61c67b46b6",
+    "slug": "maison-noir-ss25",
+    "title": "Maison Noir SS25",
+    "category": "Commercial",
+    "location": "Paris, France",
+    "description": "Editorial campaign for the Spring/Summer 25 collection. Shot over two days in a 19th-century atelier with natural and tungsten mixed lighting.",
+    "cover_url": "/src/assets/work-fashion.jpg",
+    "gallery_urls": [
+      "/src/assets/work-fashion.jpg",
+      "/src/assets/work-portrait.jpg"
+    ],
+    "video_url": null,
+    "client": "Maison Noir",
+    "date_text": "February 2025",
+    "featured": true,
+    "published": true,
+    "sort_order": 3,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  },
+  {
+    "id": "2faad9cb-6883-4b7d-98c0-50da2b35c91c",
+    "slug": "cape-horizon",
+    "title": "Cape Horizon",
+    "category": "Drone",
+    "location": "Western Cape, South Africa",
+    "description": "Aerial cinematography series along the Atlantic coast for a luxury travel brand's flagship campaign.",
+    "cover_url": "/src/assets/work-drone.jpg",
+    "gallery_urls": [
+      "/src/assets/work-drone.jpg"
+    ],
+    "video_url": null,
+    "client": "Borealis Travel",
+    "date_text": "November 2024",
+    "featured": false,
+    "published": true,
+    "sort_order": 4,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  },
+  {
+    "id": "03e1add2-ca0c-4eee-88ea-2c1e6c2227e3",
+    "slug": "etudes-no-7",
+    "title": "Études No. 7",
+    "category": "Portrait",
+    "location": "Studio",
+    "description": "An ongoing fine-art portrait series exploring light, stillness, and presence.",
+    "cover_url": "/src/assets/work-portrait.jpg",
+    "gallery_urls": [
+      "/src/assets/work-portrait.jpg",
+      "/src/assets/work-fashion.jpg"
+    ],
+    "video_url": null,
+    "client": "Personal Work",
+    "date_text": "2024",
+    "featured": false,
+    "published": true,
+    "sort_order": 5,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  },
+  {
+    "id": "a0cb2b67-24a6-4c52-8253-7089e438ef32",
+    "slug": "atelier-borealis",
+    "title": "Atelier Borealis",
+    "category": "Commercial",
+    "location": "Stockholm, Sweden",
+    "description": "Brand campaign for an independent fragrance house — product, lifestyle, and short film.",
+    "cover_url": "/src/assets/work-brand.jpg",
+    "gallery_urls": [
+      "/src/assets/work-brand.jpg"
+    ],
+    "video_url": null,
+    "client": "Atelier Borealis",
+    "date_text": "September 2024",
+    "featured": false,
+    "published": true,
+    "sort_order": 6,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  }
+]

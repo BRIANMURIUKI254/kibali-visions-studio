@@ -43,9 +43,9 @@ export function About() {
             <span className="italic font-light text-gradient-gold"> excellence</span>.
           </h2>
           <p className="mt-8 text-muted-foreground text-base md:text-lg leading-relaxed">
-            Through photography and cinematic filmmaking, we transform ordinary moments
-            into extraordinary visual stories. Our studio partners with discerning
-            couples, brands, and institutions across three continents.
+            Through photography and cinematic filmmaking, we transform ordinary moments into
+            extraordinary visual stories. Our studio partners with discerning couples, brands, and
+            institutions across three continents.
           </p>
 
           <div className="grid grid-cols-2 gap-px bg-border mt-12 border border-border">

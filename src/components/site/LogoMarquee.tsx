@@ -1,7 +1,16 @@
 const brands = [
-  "MAISON NOIR", "AURELIA", "BOREALIS", "ATELIER 9",
-  "VOGUE EAST", "KASAI GROUP", "ÉLAN", "NORDIC HOUSE",
-  "RIVA & CO", "SOMMET", "LUMEN", "CASA VERDE",
+  "MAISON NOIR",
+  "AURELIA",
+  "BOREALIS",
+  "ATELIER 9",
+  "VOGUE EAST",
+  "KASAI GROUP",
+  "ÉLAN",
+  "NORDIC HOUSE",
+  "RIVA & CO",
+  "SOMMET",
+  "LUMEN",
+  "CASA VERDE",
 ];
 
 export function LogoMarquee() {

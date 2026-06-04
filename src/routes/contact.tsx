@@ -6,7 +6,8 @@ import { Contact } from "@/components/site/Contact";
 
 const SITE = "https://kibali-visions-studio.lovable.app";
 const TITLE = "Contact — Book Kibali Pictures";
-const DESC = "Inquire about a wedding, brand film, corporate event or commercial shoot. We respond within one business day with a tailored proposal.";
+const DESC =
+  "Inquire about a wedding, brand film, corporate event or commercial shoot. We respond within one business day with a tailored proposal.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -45,7 +46,12 @@ function ContactPage() {
       <main>
         <PageHeader
           eyebrow="Begin a Conversation"
-          title={<>Let's craft something <span className="italic font-light text-gradient-gold">unforgettable</span>.</>}
+          title={
+            <>
+              Let's craft something{" "}
+              <span className="italic font-light text-gradient-gold">unforgettable</span>.
+            </>
+          }
           description="Share a few details about your event, brand or vision. A senior producer will respond within one business day."
         />
         <Contact />

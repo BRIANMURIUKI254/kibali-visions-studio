@@ -15,7 +15,9 @@ function InquiriesAdmin() {
     queryKey: ["inquiries", "admin"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("inquiries").select("*").order("created_at", { ascending: false });
+        .from("inquiries")
+        .select("*")
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -33,7 +35,9 @@ function InquiriesAdmin() {
   return (
     <div>
       <h1 className="font-display text-4xl md:text-5xl mb-2">Inquiries</h1>
-      <p className="text-muted-foreground mb-10">{rows.length} total — submissions from the contact form.</p>
+      <p className="text-muted-foreground mb-10">
+        {rows.length} total — submissions from the contact form.
+      </p>
 
       <div className="space-y-4">
         {rows.map((r) => (
@@ -46,9 +50,26 @@ function InquiriesAdmin() {
                 </div>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <a href={`mailto:${r.email}`} className="hover:text-gold inline-flex items-center gap-2"><Mail size={14} /> {r.email}</a>
-                {r.phone && <a href={`tel:${r.phone}`} className="hover:text-gold inline-flex items-center gap-2"><Phone size={14} /> {r.phone}</a>}
-                <button onClick={() => remove(r.id)} className="text-muted-foreground hover:text-destructive ml-2"><Trash2 size={14} /></button>
+                <a
+                  href={`mailto:${r.email}`}
+                  className="hover:text-gold inline-flex items-center gap-2"
+                >
+                  <Mail size={14} /> {r.email}
+                </a>
+                {r.phone && (
+                  <a
+                    href={`tel:${r.phone}`}
+                    className="hover:text-gold inline-flex items-center gap-2"
+                  >
+                    <Phone size={14} /> {r.phone}
+                  </a>
+                )}
+                <button
+                  onClick={() => remove(r.id)}
+                  className="text-muted-foreground hover:text-destructive ml-2"
+                >
+                  <Trash2 size={14} />
+                </button>
               </div>
             </div>
             <div className="grid sm:grid-cols-3 gap-6 mt-6 text-sm">

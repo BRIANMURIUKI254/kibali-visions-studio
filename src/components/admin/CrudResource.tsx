@@ -8,10 +8,21 @@ import { SingleImageInput, MultiImageInput } from "./ImageUploader";
 export type FieldDef = {
   key: string;
   label: string;
-  type?: "text" | "textarea" | "number" | "boolean" | "json" | "date" | "email" | "image" | "images";
+  type?:
+    | "text"
+    | "textarea"
+    | "number"
+    | "boolean"
+    | "json"
+    | "date"
+    | "email"
+    | "image"
+    | "images"
+    | "select";
   placeholder?: string;
   required?: boolean;
   help?: string;
+  options?: string[];
 };
 
 export type CrudTable = "projects" | "services" | "testimonials" | "pricing_plans";
@@ -19,7 +30,13 @@ export type CrudTable = "projects" | "services" | "testimonials" | "pricing_plan
 type Row = Record<string, unknown> & { id: string };
 
 export function CrudResource({
-  table, title, fields, listColumns, defaultSort = "sort_order", folderKey, categoryKey,
+  table,
+  title,
+  fields,
+  listColumns,
+  defaultSort = "sort_order",
+  folderKey,
+  categoryKey,
 }: {
   table: CrudTable;
   title: string;
@@ -39,7 +56,9 @@ export function CrudResource({
     queryKey: [table, "admin"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from(table).select("*").order(defaultSort, { ascending: true });
+        .from(table)
+        .select("*")
+        .order(defaultSort, { ascending: true });
       if (error) throw error;
       return (data ?? []) as Row[];
     },
@@ -49,8 +68,12 @@ export function CrudResource({
     const payload: Record<string, unknown> = { ...values };
     for (const f of fields) {
       if ((f.type === "json" || f.type === "images") && typeof payload[f.key] === "string") {
-        try { payload[f.key] = JSON.parse((payload[f.key] as string) || "[]"); }
-        catch { toast.error(`Invalid JSON in ${f.label}`); return; }
+        try {
+          payload[f.key] = JSON.parse((payload[f.key] as string) || "[]");
+        } catch {
+          toast.error(`Invalid JSON in ${f.label}`);
+          return;
+        }
       }
       if (f.type === "number" && payload[f.key] !== "" && payload[f.key] != null) {
         payload[f.key] = Number(payload[f.key]);
@@ -59,20 +82,29 @@ export function CrudResource({
     }
 
     const db = supabase.from(table) as unknown as {
-      update: (v: Record<string, unknown>) => { eq: (k: string, v: string) => Promise<{ error: { message: string } | null }> };
+      update: (v: Record<string, unknown>) => {
+        eq: (k: string, v: string) => Promise<{ error: { message: string } | null }>;
+      };
       insert: (v: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
     };
 
     if (editing) {
       const { error } = await db.update(payload).eq("id", editing.id);
-      if (error) { toast.error(error.message); return; }
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
       toast.success("Updated");
     } else {
       const { error } = await db.insert(payload);
-      if (error) { toast.error(error.message); return; }
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
       toast.success("Created");
     }
-    setOpen(false); setEditing(null);
+    setOpen(false);
+    setEditing(null);
     qc.invalidateQueries({ queryKey: [table] });
     qc.invalidateQueries({ queryKey: ["admin", "counts"] });
   }
@@ -94,7 +126,10 @@ export function CrudResource({
           <p className="text-muted-foreground mt-1">{rows.length} total</p>
         </div>
         <button
-          onClick={() => { setEditing(null); setOpen(true); }}
+          onClick={() => {
+            setEditing(null);
+            setOpen(true);
+          }}
           className="bg-gold text-gold-foreground px-5 py-3 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors inline-flex items-center gap-2"
         >
           <Plus size={14} /> New
@@ -106,7 +141,10 @@ export function CrudResource({
           <thead className="bg-card text-left">
             <tr>
               {listColumns.map((c) => (
-                <th key={c.key} className="px-4 py-3 font-normal text-[10px] tracking-widest-luxe uppercase text-muted-foreground">
+                <th
+                  key={c.key}
+                  className="px-4 py-3 font-normal text-[10px] tracking-widest-luxe uppercase text-muted-foreground"
+                >
                   {c.label}
                 </th>
               ))}
@@ -123,14 +161,34 @@ export function CrudResource({
                 ))}
                 <td className="px-4 py-3">
                   <div className="flex gap-2 justify-end">
-                    <button onClick={() => { setEditing(r); setOpen(true); }} className="text-muted-foreground hover:text-gold p-2"><Pencil size={14} /></button>
-                    <button onClick={() => remove(r.id)} className="text-muted-foreground hover:text-destructive p-2"><Trash2 size={14} /></button>
+                    <button
+                      onClick={() => {
+                        setEditing(r);
+                        setOpen(true);
+                      }}
+                      className="text-muted-foreground hover:text-gold p-2"
+                    >
+                      <Pencil size={14} />
+                    </button>
+                    <button
+                      onClick={() => remove(r.id)}
+                      className="text-muted-foreground hover:text-destructive p-2"
+                    >
+                      <Trash2 size={14} />
+                    </button>
                   </div>
                 </td>
               </tr>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={listColumns.length + 1} className="px-4 py-12 text-center text-muted-foreground">Nothing yet.</td></tr>
+              <tr>
+                <td
+                  colSpan={listColumns.length + 1}
+                  className="px-4 py-12 text-center text-muted-foreground"
+                >
+                  Nothing yet.
+                </td>
+              </tr>
             )}
           </tbody>
         </table>
@@ -143,7 +201,10 @@ export function CrudResource({
           initial={editing ?? undefined}
           folderKey={folderKey}
           categoryKey={categoryKey}
-          onCancel={() => { setOpen(false); setEditing(null); }}
+          onCancel={() => {
+            setOpen(false);
+            setEditing(null);
+          }}
           onSave={save}
         />
       )}
@@ -153,15 +214,28 @@ export function CrudResource({
 
 function formatCell(v: unknown): ReactNode {
   if (v == null || v === "") return <span className="text-muted-foreground/50">—</span>;
-  if (typeof v === "boolean") return v ? <span className="text-gold">✓</span> : <span className="text-muted-foreground/50">·</span>;
-  if (Array.isArray(v)) return <span className="text-muted-foreground/60 text-xs">{v.length} item(s)</span>;
-  if (typeof v === "object") return <span className="text-muted-foreground/60 text-xs">[json]</span>;
+  if (typeof v === "boolean")
+    return v ? (
+      <span className="text-gold">✓</span>
+    ) : (
+      <span className="text-muted-foreground/50">·</span>
+    );
+  if (Array.isArray(v))
+    return <span className="text-muted-foreground/60 text-xs">{v.length} item(s)</span>;
+  if (typeof v === "object")
+    return <span className="text-muted-foreground/60 text-xs">[json]</span>;
   const s = String(v);
   return s.length > 60 ? s.slice(0, 60) + "…" : s;
 }
 
 function EditorDrawer({
-  title, fields, initial, folderKey, categoryKey, onCancel, onSave,
+  title,
+  fields,
+  initial,
+  folderKey,
+  categoryKey,
+  onCancel,
+  onSave,
 }: {
   title: string;
   fields: FieldDef[];
@@ -189,26 +263,37 @@ function EditorDrawer({
   const category = categoryKey ? String(values[categoryKey] ?? "") : "";
 
   return (
-    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur flex items-stretch justify-end" onClick={onCancel}>
+    <div
+      className="fixed inset-0 z-50 bg-background/80 backdrop-blur flex items-stretch justify-end"
+      onClick={onCancel}
+    >
       <div
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-2xl h-full bg-card border-l border-border overflow-y-auto"
       >
         <div className="sticky top-0 bg-card border-b border-border px-8 py-5 flex items-center justify-between z-10">
           <h2 className="font-display text-2xl">{title}</h2>
-          <button onClick={onCancel} className="text-muted-foreground hover:text-foreground"><X size={20} /></button>
+          <button onClick={onCancel} className="text-muted-foreground hover:text-foreground">
+            <X size={20} />
+          </button>
         </div>
         <form
           onSubmit={async (e) => {
-            e.preventDefault(); setBusy(true);
-            try { await onSave(values); } finally { setBusy(false); }
+            e.preventDefault();
+            setBusy(true);
+            try {
+              await onSave(values);
+            } finally {
+              setBusy(false);
+            }
           }}
           className="p-8 space-y-6"
         >
           {fields.map((f) => (
             <div key={f.key}>
               <label className="block text-[10px] tracking-widest-luxe uppercase text-muted-foreground mb-2">
-                {f.label}{f.required && <span className="text-gold ml-1">*</span>}
+                {f.label}
+                {f.required && <span className="text-gold ml-1">*</span>}
               </label>
               {f.help && <p className="text-xs text-muted-foreground mb-2">{f.help}</p>}
               {f.type === "image" ? (
@@ -244,10 +329,34 @@ function EditorDrawer({
                   />
                   <span className="text-sm text-muted-foreground">Enabled</span>
                 </label>
+              ) : f.type === "select" ? (
+                <select
+                  required={f.required}
+                  value={(values[f.key] as string) ?? ""}
+                  onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))}
+                  className="w-full bg-background border border-border focus:border-gold outline-none p-3 text-sm cursor-pointer"
+                >
+                  <option value="" disabled>
+                    {f.placeholder ?? "Choose…"}
+                  </option>
+                  {(f.options ?? []).map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
               ) : (
                 <input
                   required={f.required}
-                  type={f.type === "number" ? "number" : f.type === "date" ? "date" : f.type === "email" ? "email" : "text"}
+                  type={
+                    f.type === "number"
+                      ? "number"
+                      : f.type === "date"
+                        ? "date"
+                        : f.type === "email"
+                          ? "email"
+                          : "text"
+                  }
                   value={(values[f.key] as string) ?? ""}
                   onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))}
                   placeholder={f.placeholder}
@@ -257,10 +366,18 @@ function EditorDrawer({
             </div>
           ))}
           <div className="flex gap-3 pt-4">
-            <button type="button" onClick={onCancel} className="px-5 py-3 border border-border text-xs tracking-widest-luxe uppercase hover:border-gold hover:text-gold">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="px-5 py-3 border border-border text-xs tracking-widest-luxe uppercase hover:border-gold hover:text-gold"
+            >
               Cancel
             </button>
-            <button type="submit" disabled={busy} className="bg-gold text-gold-foreground px-5 py-3 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors disabled:opacity-50">
+            <button
+              type="submit"
+              disabled={busy}
+              className="bg-gold text-gold-foreground px-5 py-3 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors disabled:opacity-50"
+            >
               {busy ? "Saving…" : "Save"}
             </button>
           </div>

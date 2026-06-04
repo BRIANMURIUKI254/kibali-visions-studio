@@ -1,0 +1,38 @@
+[
+  {
+    "id": "7997367f-42cf-4be3-aaab-f04e48b31ade",
+    "name": "Aurelia & James Whitlock",
+    "event": "Destination Wedding · Lake Como",
+    "quote": "Kibali didn't just photograph our wedding — they authored its memory. Each frame feels like a still from a film we'd want to watch forever.",
+    "rating": 5,
+    "image_url": null,
+    "sort_order": 1,
+    "published": true,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  },
+  {
+    "id": "33d5168b-165f-4d96-909f-b53b75a12530",
+    "name": "Marcus Devereux",
+    "event": "Chief Brand Officer, Maison Noir",
+    "quote": "The team brought editorial sensibility and broadcast precision to our SS25 campaign. The deliverables exceeded the brief in every dimension.",
+    "rating": 5,
+    "image_url": null,
+    "sort_order": 2,
+    "published": true,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  },
+  {
+    "id": "e24ca386-d5dd-4add-ba85-0d868a024674",
+    "name": "Dr. Imani Okafor",
+    "event": "Pan-African Leadership Summit",
+    "quote": "Three days, two stages, twelve speakers — flawless coverage. The recap film opened our next year's keynote.",
+    "rating": 5,
+    "image_url": null,
+    "sort_order": 3,
+    "published": true,
+    "created_at": "2026-06-02T10:02:58.258361+00:00",
+    "updated_at": "2026-06-02T10:02:58.258361+00:00"
+  }
+]

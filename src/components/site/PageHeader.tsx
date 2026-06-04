@@ -1,13 +1,21 @@
 import { Link } from "@tanstack/react-router";
 
 export function PageHeader({
-  eyebrow, title, description,
-}: { eyebrow: string; title: React.ReactNode; description?: string }) {
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  description?: string;
+}) {
   return (
     <section className="relative pt-40 pb-16 md:pt-48 md:pb-24 px-6 md:px-12 border-b border-border">
       <div className="max-w-[1400px] mx-auto">
         <div className="text-[11px] tracking-widest-luxe uppercase text-muted-foreground mb-6">
-          <Link to="/" className="hover:text-gold transition-colors">Home</Link>
+          <Link to="/" className="hover:text-gold transition-colors">
+            Home
+          </Link>
           <span className="mx-3 text-border">/</span>
           <span className="text-gold">{eyebrow}</span>
         </div>

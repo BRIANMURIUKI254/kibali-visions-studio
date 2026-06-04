@@ -9,7 +9,8 @@ import { PageHeader } from "@/components/site/PageHeader";
 
 const SITE = "https://kibali-visions-studio.lovable.app";
 const TITLE = "Pricing & Packages — Kibali Pictures";
-const DESC = "Transparent investment for luxury photography and cinematic videography. Wedding, brand, corporate and commercial packages tailored to your vision.";
+const DESC =
+  "Transparent investment for luxury photography and cinematic videography. Wedding, brand, corporate and commercial packages tailored to your vision.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -34,8 +35,11 @@ function PricingPage() {
     queryKey: ["pricing_plans"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("pricing_plans").select("*").eq("published", true)
-        .order("sort_order").order("created_at");
+        .from("pricing_plans")
+        .select("*")
+        .eq("published", true)
+        .order("sort_order")
+        .order("created_at");
       if (error) throw error;
       return data;
     },
@@ -54,14 +58,23 @@ function PricingPage() {
       <main>
         <PageHeader
           eyebrow="Investment"
-          title={<>Bespoke packages, <span className="italic font-light text-gradient-gold">transparent</span> pricing.</>}
+          title={
+            <>
+              Bespoke packages,{" "}
+              <span className="italic font-light text-gradient-gold">transparent</span> pricing.
+            </>
+          }
           description="Every engagement is unique. These are starting points — every package is tailored after a complimentary consultation."
         />
 
         <section className="px-6 md:px-12 py-16 md:py-24 space-y-24">
           {Object.entries(grouped).length === 0 && (
             <div className="max-w-2xl mx-auto text-center text-muted-foreground py-20">
-              Pricing is being curated. Please <Link to="/contact" className="text-gold hover:underline">contact the studio</Link> for a bespoke proposal.
+              Pricing is being curated. Please{" "}
+              <Link to="/contact" className="text-gold hover:underline">
+                contact the studio
+              </Link>{" "}
+              for a bespoke proposal.
             </div>
           )}
           {Object.entries(grouped).map(([cat, items]) => (
@@ -89,10 +102,14 @@ function PricingPage() {
                     {p.tagline && <p className="mt-2 text-sm text-muted-foreground">{p.tagline}</p>}
                     <div className="mt-8 flex items-baseline gap-2">
                       <span className="font-display text-5xl text-gold">{p.price}</span>
-                      {p.billing_note && <span className="text-xs tracking-widest-luxe uppercase text-muted-foreground">{p.billing_note}</span>}
+                      {p.billing_note && (
+                        <span className="text-xs tracking-widest-luxe uppercase text-muted-foreground">
+                          {p.billing_note}
+                        </span>
+                      )}
                     </div>
                     <ul className="mt-8 space-y-3 flex-1">
-                      {(Array.isArray(p.features) ? p.features as string[] : []).map((f, k) => (
+                      {(Array.isArray(p.features) ? (p.features as string[]) : []).map((f, k) => (
                         <li key={k} className="flex gap-3 text-sm text-muted-foreground">
                           <Check size={16} className="text-gold mt-0.5 shrink-0" /> {f}
                         </li>
@@ -103,7 +120,10 @@ function PricingPage() {
                       className="mt-10 group inline-flex items-center gap-3 bg-gold text-gold-foreground px-5 py-3 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors w-fit"
                     >
                       {p.cta_label || "Book Consultation"}
-                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform group-hover:translate-x-1"
+                      />
                     </Link>
                   </motion.div>
                 ))}

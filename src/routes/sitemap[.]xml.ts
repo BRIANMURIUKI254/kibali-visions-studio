@@ -30,10 +30,20 @@ export const Route = createFileRoute("/sitemap.xml")({
             supabase.from("services").select("slug, updated_at").eq("published", true),
           ]);
           for (const p of projects ?? []) {
-            entries.push({ path: `/portfolio/${p.slug}`, lastmod: p.updated_at?.slice(0, 10), changefreq: "monthly", priority: "0.6" });
+            entries.push({
+              path: `/portfolio/${p.slug}`,
+              lastmod: p.updated_at?.slice(0, 10),
+              changefreq: "monthly",
+              priority: "0.6",
+            });
           }
           for (const s of services ?? []) {
-            entries.push({ path: `/services/${s.slug}`, lastmod: s.updated_at?.slice(0, 10), changefreq: "monthly", priority: "0.6" });
+            entries.push({
+              path: `/services/${s.slug}`,
+              lastmod: s.updated_at?.slice(0, 10),
+              changefreq: "monthly",
+              priority: "0.6",
+            });
           }
         } catch {
           // best-effort; static entries still ship
@@ -47,7 +57,9 @@ export const Route = createFileRoute("/sitemap.xml")({
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
-          ].filter(Boolean).join("\n"),
+          ]
+            .filter(Boolean)
+            .join("\n"),
         );
 
         const xml = [

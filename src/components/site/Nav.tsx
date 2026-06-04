@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { SocialLinks } from "./SocialLinks";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -52,14 +53,7 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-5">
-          <a href="https://instagram.com" aria-label="Instagram" className="text-muted-foreground hover:text-gold transition-colors">
-            <Instagram size={18} />
-          </a>
-          <a href="https://facebook.com" aria-label="Facebook" className="text-muted-foreground hover:text-gold transition-colors">
-            <Facebook size={18} />
-          </a>
-        </div>
+        <SocialLinks iconSize={18} className="hidden md:flex" />
 
         <button
           className="md:hidden text-foreground"

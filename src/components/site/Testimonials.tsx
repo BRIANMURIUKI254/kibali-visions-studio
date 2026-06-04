@@ -6,17 +6,20 @@ const items = [
   {
     name: "Aurelia & James Whitlock",
     event: "Destination Wedding · Lake Como",
-    quote: "Kibali didn't just photograph our wedding — they authored its memory. Each frame feels like a still from a film we'd want to watch forever.",
+    quote:
+      "Kibali didn't just photograph our wedding — they authored its memory. Each frame feels like a still from a film we'd want to watch forever.",
   },
   {
     name: "Marcus Devereux",
     event: "Chief Brand Officer, Maison Noir",
-    quote: "The team brought editorial sensibility and broadcast precision to our SS25 campaign. The deliverables exceeded the brief in every dimension.",
+    quote:
+      "The team brought editorial sensibility and broadcast precision to our SS25 campaign. The deliverables exceeded the brief in every dimension.",
   },
   {
     name: "Dr. Imani Okafor",
     event: "Pan-African Leadership Summit",
-    quote: "Three days, two stages, twelve speakers — flawless coverage. The recap film opened our next year's keynote.",
+    quote:
+      "Three days, two stages, twelve speakers — flawless coverage. The recap film opened our next year's keynote.",
   },
 ];
 
@@ -26,7 +29,12 @@ export function Testimonials() {
       <div className="max-w-[1400px] mx-auto">
         <SectionHeading
           eyebrow="In Their Words"
-          title={<>Quiet praise from <span className="italic font-light text-gradient-gold">remarkable</span> clients.</>}
+          title={
+            <>
+              Quiet praise from{" "}
+              <span className="italic font-light text-gradient-gold">remarkable</span> clients.
+            </>
+          }
           align="center"
         />
 

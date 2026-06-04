@@ -9,7 +9,8 @@ import { Award, Camera, Globe2, Heart } from "lucide-react";
 
 const SITE = "https://kibali-visions-studio.lovable.app";
 const TITLE = "About — Kibali Pictures Studio";
-const DESC = "Founded as a boutique atelier, Kibali Pictures crafts cinematic photography and films for couples, brands and institutions across three continents.";
+const DESC =
+  "Founded as a boutique atelier, Kibali Pictures crafts cinematic photography and films for couples, brands and institutions across three continents.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -42,17 +43,49 @@ export const Route = createFileRoute("/about")({
 });
 
 const values = [
-  { icon: Camera, title: "Cinematic Craft", body: "Every frame is composed with intention — lighting, motion and color graded to feature-film standards." },
-  { icon: Heart, title: "Emotional Truth", body: "We chase the unguarded, the tender, the magnificent — the moments that define a life or a brand." },
-  { icon: Globe2, title: "Worldwide Studio", body: "Production crews across Europe, Africa and the Americas. We arrive prepared, anywhere." },
-  { icon: Award, title: "Award-Winning", body: "Featured in Vogue, Harper's Bazaar and recognized by international wedding & advertising bodies." },
+  {
+    icon: Camera,
+    title: "Cinematic Craft",
+    body: "Every frame is composed with intention — lighting, motion and color graded to feature-film standards.",
+  },
+  {
+    icon: Heart,
+    title: "Emotional Truth",
+    body: "We chase the unguarded, the tender, the magnificent — the moments that define a life or a brand.",
+  },
+  {
+    icon: Globe2,
+    title: "Worldwide Studio",
+    body: "Production crews across Europe, Africa and the Americas. We arrive prepared, anywhere.",
+  },
+  {
+    icon: Award,
+    title: "Award-Winning",
+    body: "Featured in Vogue, Harper's Bazaar and recognized by international wedding & advertising bodies.",
+  },
 ];
 
 const timeline = [
-  { year: "2017", title: "Founded in Paris", body: "An atelier of two photographers and a single Arri cinema rig." },
-  { year: "2020", title: "First international campaign", body: "Maison Noir SS21 — shot across three continents in four weeks." },
-  { year: "2023", title: "The cinema department", body: "Formalized our motion practice with full-time colorists and editors." },
-  { year: "2026", title: "500+ stories told", body: "Now serving discerning clients in 18 countries — and counting." },
+  {
+    year: "2017",
+    title: "Founded in Paris",
+    body: "An atelier of two photographers and a single Arri cinema rig.",
+  },
+  {
+    year: "2020",
+    title: "First international campaign",
+    body: "Maison Noir SS21 — shot across three continents in four weeks.",
+  },
+  {
+    year: "2023",
+    title: "The cinema department",
+    body: "Formalized our motion practice with full-time colorists and editors.",
+  },
+  {
+    year: "2026",
+    title: "500+ stories told",
+    body: "Now serving discerning clients in 18 countries — and counting.",
+  },
 ];
 
 function AboutPage() {
@@ -62,7 +95,13 @@ function AboutPage() {
       <main>
         <PageHeader
           eyebrow="The Studio"
-          title={<>A boutique atelier for <span className="italic font-light text-gradient-gold">timeless</span> visual storytelling.</>}
+          title={
+            <>
+              A boutique atelier for{" "}
+              <span className="italic font-light text-gradient-gold">timeless</span> visual
+              storytelling.
+            </>
+          }
           description="Founded in Paris, raised on the world's most cinematic landscapes. We are camera operators, colorists, editors and art directors — all under one roof."
         />
 
@@ -75,7 +114,12 @@ function AboutPage() {
               transition={{ duration: 1.2, ease: [0.2, 0.8, 0.2, 1] }}
               className="relative aspect-[4/5] overflow-hidden"
             >
-              <img src={about} alt="Founder, Kibali Pictures" loading="lazy" className="w-full h-full object-cover" />
+              <img
+                src={about}
+                alt="Founder, Kibali Pictures"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
               <div className="absolute -bottom-px -right-px w-32 h-32 border-r-2 border-b-2 border-gold" />
             </motion.div>
             <motion.div
@@ -85,15 +129,18 @@ function AboutPage() {
               transition={{ duration: 1 }}
             >
               <h2 className="font-display text-4xl md:text-5xl leading-[1.05]">
-                We are not vendors. We are <span className="italic font-light text-gradient-gold">collaborators</span>.
+                We are not vendors. We are{" "}
+                <span className="italic font-light text-gradient-gold">collaborators</span>.
               </h2>
               <p className="mt-8 text-muted-foreground text-lg leading-relaxed">
-                Kibali Pictures was born from a conviction that the most important moments of a life — and the most important
-                statements of a brand — deserve more than competent coverage. They deserve direction.
+                Kibali Pictures was born from a conviction that the most important moments of a life
+                — and the most important statements of a brand — deserve more than competent
+                coverage. They deserve direction.
               </p>
               <p className="mt-5 text-muted-foreground text-lg leading-relaxed">
-                Our work is editorial in eye, cinematic in motion, and always driven by the people in front of the lens.
-                We sketch, scout and storyboard before a single frame is captured.
+                Our work is editorial in eye, cinematic in motion, and always driven by the people
+                in front of the lens. We sketch, scout and storyboard before a single frame is
+                captured.
               </p>
             </motion.div>
           </div>

@@ -93,8 +93,8 @@ export function Hero() {
             </h1>
 
             <p className="mt-8 text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
-              Luxury photography & cinematic videography for weddings, brands, events
-              and corporate experiences.
+              Luxury photography & cinematic videography for weddings, brands, events and corporate
+              experiences.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">

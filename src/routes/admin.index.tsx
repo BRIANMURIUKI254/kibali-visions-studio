@@ -36,11 +36,17 @@ function AdminDashboard() {
   return (
     <div>
       <h1 className="font-display text-4xl md:text-5xl mb-2">Studio Dashboard</h1>
-      <p className="text-muted-foreground mb-12">Manage every piece of content that appears on the site.</p>
+      <p className="text-muted-foreground mb-12">
+        Manage every piece of content that appears on the site.
+      </p>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
         {cards.map((c) => (
-          <Link key={c.to} to={c.to} className="bg-card hover:bg-background p-8 transition-colors group">
+          <Link
+            key={c.to}
+            to={c.to}
+            className="bg-card hover:bg-background p-8 transition-colors group"
+          >
             <c.icon className="text-gold mb-6" size={26} strokeWidth={1.25} />
             <div className="font-display text-4xl">{c.value ?? "—"}</div>
             <div className="text-[11px] tracking-widest-luxe uppercase text-muted-foreground mt-2 group-hover:text-foreground transition-colors">

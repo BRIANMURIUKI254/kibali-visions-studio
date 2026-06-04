@@ -17,14 +17,19 @@ export const Route = createFileRoute("/admin/pricing")({
       fields={[
         { key: "name", label: "Plan name", required: true, placeholder: "Signature Wedding" },
         { key: "tagline", label: "Tagline", placeholder: "Our most-loved coverage" },
-        { key: "category", label: "Category", placeholder: "Weddings · Corporate · Brand Films · Commercial" },
+        {
+          key: "category",
+          label: "Category",
+          placeholder: "Weddings · Corporate · Brand Films · Commercial",
+        },
         { key: "price", label: "Price (display)", required: true, placeholder: "$8,500" },
         { key: "billing_note", label: "Billing note", placeholder: "starting / per day / project" },
         {
           key: "features",
           label: "Features (JSON array of strings)",
           type: "json",
-          placeholder: '["10 hours coverage","2 photographers","Cinematic film 5–7 min","500+ retouched photos"]',
+          placeholder:
+            '["10 hours coverage","2 photographers","Cinematic film 5–7 min","500+ retouched photos"]',
           required: true,
         },
         { key: "cta_label", label: "Call-to-action label", placeholder: "Book Consultation" },

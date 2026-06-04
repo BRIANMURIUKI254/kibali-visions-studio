@@ -1,0 +1,113 @@
+[
+  {
+    "id": "3e839699-fad4-40e1-be83-22ccb9175c20",
+    "name": "Essential",
+    "tagline": "Intimate ceremonies & elopements",
+    "price": "$3,500",
+    "billing_note": "starting",
+    "category": "Weddings",
+    "features": [
+      "6 hours coverage",
+      "1 lead photographer",
+      "300+ retouched photos",
+      "Online private gallery",
+      "Sneak peek within 72h"
+    ],
+    "highlight": false,
+    "cta_label": "Book Consultation",
+    "sort_order": 10,
+    "published": true,
+    "created_at": "2026-06-03T06:09:41.21172+00:00",
+    "updated_at": "2026-06-03T06:09:41.21172+00:00"
+  },
+  {
+    "id": "26739f8a-e446-487e-b90b-7824cea54b7c",
+    "name": "Signature",
+    "tagline": "Our most-loved wedding package",
+    "price": "$8,500",
+    "billing_note": "starting",
+    "category": "Weddings",
+    "features": [
+      "10 hours coverage",
+      "2 photographers",
+      "Cinematic film 5–7 min",
+      "500+ retouched photos",
+      "Engagement session",
+      "Premium heirloom album"
+    ],
+    "highlight": true,
+    "cta_label": "Book Consultation",
+    "sort_order": 20,
+    "published": true,
+    "created_at": "2026-06-03T06:09:41.21172+00:00",
+    "updated_at": "2026-06-03T06:09:41.21172+00:00"
+  },
+  {
+    "id": "7b31755d-d216-46e2-909b-9f941ca7202d",
+    "name": "Cinematic Legacy",
+    "tagline": "Full-day, multi-cam, destination",
+    "price": "$15,000",
+    "billing_note": "starting",
+    "category": "Weddings",
+    "features": [
+      "Unlimited coverage",
+      "3 photographers + 2 cinematographers",
+      "Feature film 10–15 min",
+      "Highlight reel 3 min",
+      "1,000+ retouched photos",
+      "Drone aerial coverage",
+      "Same-day edit available"
+    ],
+    "highlight": false,
+    "cta_label": "Book Consultation",
+    "sort_order": 30,
+    "published": true,
+    "created_at": "2026-06-03T06:09:41.21172+00:00",
+    "updated_at": "2026-06-03T06:09:41.21172+00:00"
+  },
+  {
+    "id": "c562de7d-81e9-4427-b422-1a533e8da71c",
+    "name": "Brand Story",
+    "tagline": "Founder-led brand films",
+    "price": "$6,500",
+    "billing_note": "project",
+    "category": "Corporate & Brand",
+    "features": [
+      "1-day shoot",
+      "Director + DP + sound",
+      "2–3 min hero film",
+      "Vertical social cutdowns",
+      "Color & sound mix",
+      "Licensed music"
+    ],
+    "highlight": true,
+    "cta_label": "Book Consultation",
+    "sort_order": 40,
+    "published": true,
+    "created_at": "2026-06-03T06:09:41.21172+00:00",
+    "updated_at": "2026-06-03T06:09:41.21172+00:00"
+  },
+  {
+    "id": "9bb8d703-5c7b-478d-bc29-ccfa3d9b640d",
+    "name": "Campaign Production",
+    "tagline": "Full-scale commercial shoot",
+    "price": "$25,000",
+    "billing_note": "starting",
+    "category": "Corporate & Brand",
+    "features": [
+      "Multi-day production",
+      "Full crew incl. art dept.",
+      "Cinema-grade equipment",
+      "Casting & locations",
+      "Hero film + cutdowns",
+      "Stills package",
+      "Post including grade & VFX"
+    ],
+    "highlight": false,
+    "cta_label": "Book Consultation",
+    "sort_order": 50,
+    "published": true,
+    "created_at": "2026-06-03T06:09:41.21172+00:00",
+    "updated_at": "2026-06-03T06:09:41.21172+00:00"
+  }
+]

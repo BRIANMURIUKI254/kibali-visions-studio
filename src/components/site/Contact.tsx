@@ -23,7 +23,12 @@ export function Contact() {
         <div className="lg:col-span-2">
           <SectionHeading
             eyebrow="Begin a Conversation"
-            title={<>Let's craft something <span className="italic font-light text-gradient-gold">unforgettable</span>.</>}
+            title={
+              <>
+                Let's craft something{" "}
+                <span className="italic font-light text-gradient-gold">unforgettable</span>.
+              </>
+            }
             description="Tell us about your event, brand or vision. We respond within one business day with a tailored proposal."
           />
 
@@ -33,8 +38,12 @@ export function Contact() {
                 <MessageCircle size={18} className="text-gold" />
               </span>
               <div>
-                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">WhatsApp</div>
-                <div className="text-sm group-hover:text-gold transition-colors">+1 (555) 010-0420</div>
+                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">
+                  WhatsApp
+                </div>
+                <div className="text-sm group-hover:text-gold transition-colors">
+                  +1 (555) 010-0420
+                </div>
               </div>
             </a>
             <a href="tel:+15550100420" className="flex items-center gap-4 group">
@@ -42,8 +51,12 @@ export function Contact() {
                 <Phone size={18} className="text-gold" />
               </span>
               <div>
-                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">Call</div>
-                <div className="text-sm group-hover:text-gold transition-colors">+1 (555) 010-0420</div>
+                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">
+                  Call
+                </div>
+                <div className="text-sm group-hover:text-gold transition-colors">
+                  +1 (555) 010-0420
+                </div>
               </div>
             </a>
             <a href="mailto:studio@kibalipictures.com" className="flex items-center gap-4 group">
@@ -51,8 +64,12 @@ export function Contact() {
                 <Mail size={18} className="text-gold" />
               </span>
               <div>
-                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">Email</div>
-                <div className="text-sm group-hover:text-gold transition-colors">studio@kibalipictures.com</div>
+                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">
+                  Email
+                </div>
+                <div className="text-sm group-hover:text-gold transition-colors">
+                  studio@kibalipictures.com
+                </div>
               </div>
             </a>
             <div className="flex items-center gap-4">
@@ -60,7 +77,9 @@ export function Contact() {
                 <MapPin size={18} className="text-gold" />
               </span>
               <div>
-                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">Studio</div>
+                <div className="text-[10px] tracking-widest-luxe uppercase text-muted-foreground">
+                  Studio
+                </div>
                 <div className="text-sm">Atelier 9 · 42 Rue Saint-Honoré</div>
               </div>
             </div>
@@ -97,7 +116,10 @@ function ContactForm() {
     };
     const { error } = await supabase.from("inquiries").insert(payload);
     setBusy(false);
-    if (error) { toast.error(error.message); return; }
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Thank you — we'll be in touch within one business day.");
     (e.target as HTMLFormElement).reset();
   }
@@ -123,7 +145,8 @@ function ContactForm() {
         <Field label="Tell us about your vision" name="message" textarea />
       </div>
       <button
-        type="submit" disabled={busy}
+        type="submit"
+        disabled={busy}
         className="mt-10 group inline-flex items-center gap-3 bg-gold text-gold-foreground px-8 py-4 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors duration-500 disabled:opacity-50"
       >
         {busy ? "Sending…" : "Send Inquiry"}
@@ -134,8 +157,18 @@ function ContactForm() {
 }
 
 function Field({
-  label, name, type = "text", placeholder, textarea,
-}: { label: string; name: string; type?: string; placeholder?: string; textarea?: boolean }) {
+  label,
+  name,
+  type = "text",
+  placeholder,
+  textarea,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+  textarea?: boolean;
+}) {
   const cls =
     "w-full bg-transparent border-b border-border focus:border-gold outline-none py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors";
   return (

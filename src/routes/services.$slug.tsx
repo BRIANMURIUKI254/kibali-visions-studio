@@ -16,7 +16,9 @@ export const Route = createFileRoute("/services/$slug")({
   notFoundComponent: () => (
     <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-muted-foreground">
       <p>Service not found.</p>
-      <Link to="/services" className="text-gold uppercase tracking-widest-luxe text-xs">Back to services</Link>
+      <Link to="/services" className="text-gold uppercase tracking-widest-luxe text-xs">
+        Back to services
+      </Link>
     </div>
   ),
 });
@@ -27,17 +29,29 @@ function ServiceDetail() {
     queryKey: ["service", slug],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("services").select("*").eq("slug", slug).eq("published", true).maybeSingle();
+        .from("services")
+        .select("*")
+        .eq("slug", slug)
+        .eq("published", true)
+        .maybeSingle();
       if (error) throw error;
       if (!data) throw notFound();
       return data;
     },
   });
 
-  if (isLoading || !service) return <div className="min-h-screen bg-background flex items-center justify-center text-muted-foreground text-xs tracking-widest-luxe uppercase">Loading…</div>;
+  if (isLoading || !service)
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center text-muted-foreground text-xs tracking-widest-luxe uppercase">
+        Loading…
+      </div>
+    );
 
-  const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon_name] ?? Icons.Sparkles;
-  const packages: Package[] = Array.isArray(service.packages) ? (service.packages as unknown as Package[]) : [];
+  const Icon =
+    (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon_name] ?? Icons.Sparkles;
+  const packages: Package[] = Array.isArray(service.packages)
+    ? (service.packages as unknown as Package[])
+    : [];
   const faq: FaqItem[] = Array.isArray(service.faq) ? (service.faq as unknown as FaqItem[]) : [];
 
   return (
@@ -48,19 +62,29 @@ function ServiceDetail() {
         <section className="relative pt-40 pb-20 md:pt-48 md:pb-32 px-6 md:px-12 border-b border-border overflow-hidden">
           {service.hero_url && (
             <div className="absolute inset-0 -z-10">
-              <img src={resolveImage(service.hero_url)} alt="" className="w-full h-full object-cover opacity-25" />
+              <img
+                src={resolveImage(service.hero_url)}
+                alt=""
+                className="w-full h-full object-cover opacity-25"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-background to-background/40" />
             </div>
           )}
           <div className="max-w-[1400px] mx-auto">
             <div className="text-[11px] tracking-widest-luxe uppercase text-muted-foreground mb-6">
-              <Link to="/services" className="hover:text-gold transition-colors">Services</Link>
+              <Link to="/services" className="hover:text-gold transition-colors">
+                Services
+              </Link>
               <span className="mx-3 text-border">/</span>
               <span className="text-gold">{service.title}</span>
             </div>
             <Icon className="text-gold mb-6" size={36} strokeWidth={1.25} />
-            <h1 className="font-display text-5xl md:text-7xl leading-[1.02] max-w-4xl">{service.title}</h1>
-            <p className="mt-8 text-lg text-muted-foreground max-w-2xl leading-relaxed">{service.short_desc}</p>
+            <h1 className="font-display text-5xl md:text-7xl leading-[1.02] max-w-4xl">
+              {service.title}
+            </h1>
+            <p className="mt-8 text-lg text-muted-foreground max-w-2xl leading-relaxed">
+              {service.short_desc}
+            </p>
           </div>
         </section>
 
@@ -110,9 +134,13 @@ function ServiceDetail() {
         {faq.length > 0 && (
           <section className="px-6 md:px-12 py-20 md:py-28">
             <div className="max-w-3xl mx-auto">
-              <h2 className="font-display text-4xl md:text-5xl mb-12 text-center">Frequently Asked</h2>
+              <h2 className="font-display text-4xl md:text-5xl mb-12 text-center">
+                Frequently Asked
+              </h2>
               <div className="divide-y divide-border border-y border-border">
-                {faq.map((item, i) => <FaqRow key={i} item={item} />)}
+                {faq.map((item, i) => (
+                  <FaqRow key={i} item={item} />
+                ))}
               </div>
             </div>
           </section>
@@ -127,7 +155,10 @@ function ServiceDetail() {
               className="group inline-flex items-center gap-3 bg-gold text-gold-foreground px-7 py-4 text-xs tracking-widest-luxe uppercase hover:bg-foreground transition-colors w-fit"
             >
               Book Consultation
-              <Icons.ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              <Icons.ArrowRight
+                size={14}
+                className="group-hover:translate-x-1 transition-transform"
+              />
             </Link>
           </div>
         </section>
@@ -140,13 +171,15 @@ function ServiceDetail() {
 function FaqRow({ item }: { item: FaqItem }) {
   const [open, setOpen] = useState(false);
   return (
-    <button
-      onClick={() => setOpen((v) => !v)}
-      className="w-full text-left py-6 group"
-    >
+    <button onClick={() => setOpen((v) => !v)} className="w-full text-left py-6 group">
       <div className="flex items-center justify-between gap-6">
-        <span className="font-display text-xl group-hover:text-gold transition-colors">{item.q}</span>
-        <Icons.Plus size={18} className={`text-gold transition-transform ${open ? "rotate-45" : ""}`} />
+        <span className="font-display text-xl group-hover:text-gold transition-colors">
+          {item.q}
+        </span>
+        <Icons.Plus
+          size={18}
+          className={`text-gold transition-transform ${open ? "rotate-45" : ""}`}
+        />
       </div>
       {open && <p className="mt-4 text-muted-foreground leading-relaxed">{item.a}</p>}
     </button>
