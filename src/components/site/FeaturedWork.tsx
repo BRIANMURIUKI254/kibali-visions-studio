@@ -1,26 +1,21 @@
 import { motion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
-import wedding from "@/assets/work-wedding.jpg";
-import corporate from "@/assets/work-corporate.jpg";
-import drone from "@/assets/work-drone.jpg";
-import fashion from "@/assets/work-fashion.jpg";
-import brand from "@/assets/work-brand.jpg";
-import portrait from "@/assets/work-portrait.jpg";
 
+// Editorial photography by real photographers (Unsplash CDN).
 const items = [
-  { src: wedding, label: "Aurelia & James", cat: "Wedding", span: "row-span-2" },
-  { src: corporate, label: "Summit Keynote", cat: "Corporate", span: "" },
-  { src: fashion, label: "Maison Noir SS25", cat: "Fashion", span: "row-span-2" },
-  { src: drone, label: "Cape Horizon", cat: "Drone", span: "" },
-  { src: portrait, label: "Études No. 7", cat: "Portrait", span: "" },
-  { src: brand, label: "Atelier Borealis", cat: "Brand Campaign", span: "" },
+  { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80", label: "Aurelia & James", cat: "Wedding", span: "row-span-2" },
+  { src: "https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=1200&q=80", label: "Summit Keynote", cat: "Corporate", span: "" },
+  { src: "https://images.unsplash.com/photo-1485875437342-9b39470b3d95?auto=format&fit=crop&w=1400&q=80", label: "Maison Noir SS25", cat: "Fashion", span: "row-span-2" },
+  { src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80", label: "Cape Horizon", cat: "Drone", span: "" },
+  { src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80", label: "Études No. 7", cat: "Portrait", span: "" },
+  { src: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80", label: "Atelier Borealis", cat: "Brand Campaign", span: "" },
 ];
 
 export function FeaturedWork() {
   return (
-    <section id="work" className="relative py-28 md:py-40 px-6 md:px-12">
+    <section id="work" className="relative py-20 md:py-28 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-24">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
           <SectionHeading
             eyebrow="Featured Work"
             title={<>A curated <span className="italic font-light text-gradient-gold">portfolio</span> of moments.</>}

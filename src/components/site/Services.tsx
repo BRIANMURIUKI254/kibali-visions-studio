@@ -18,7 +18,7 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="relative py-28 md:py-40 px-6 md:px-12 bg-card">
+    <section id="services" className="relative py-20 md:py-28 px-6 md:px-12 bg-card">
       <div className="max-w-[1400px] mx-auto">
         <SectionHeading
           eyebrow="What We Offer"
@@ -26,7 +26,7 @@ export function Services() {
           description="Eight disciplines, one team. Each engagement is bespoke — scoped, art-directed and delivered to international standards."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border mt-16 md:mt-24 border border-border">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border mt-12 md:mt-16 border border-border">
           {services.map((s, i) => (
             <motion.a
               key={s.title}

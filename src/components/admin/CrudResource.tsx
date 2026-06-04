@@ -19,7 +19,7 @@ export type CrudTable = "projects" | "services" | "testimonials" | "pricing_plan
 type Row = Record<string, unknown> & { id: string };
 
 export function CrudResource({
-  table, title, fields, listColumns, defaultSort = "sort_order", folderKey,
+  table, title, fields, listColumns, defaultSort = "sort_order", folderKey, categoryKey,
 }: {
   table: CrudTable;
   title: string;
@@ -28,6 +28,8 @@ export function CrudResource({
   defaultSort?: string;
   /** Field key used to derive the storage folder name (usually "slug" or "title"). */
   folderKey?: string;
+  /** Field key used to derive the storage category subfolder (e.g. "category"). */
+  categoryKey?: string;
 }) {
   const qc = useQueryClient();
   const [editing, setEditing] = useState<Row | null>(null);
@@ -140,6 +142,7 @@ export function CrudResource({
           fields={fields}
           initial={editing ?? undefined}
           folderKey={folderKey}
+          categoryKey={categoryKey}
           onCancel={() => { setOpen(false); setEditing(null); }}
           onSave={save}
         />
@@ -158,12 +161,13 @@ function formatCell(v: unknown): ReactNode {
 }
 
 function EditorDrawer({
-  title, fields, initial, folderKey, onCancel, onSave,
+  title, fields, initial, folderKey, categoryKey, onCancel, onSave,
 }: {
   title: string;
   fields: FieldDef[];
   initial?: Record<string, unknown>;
   folderKey?: string;
+  categoryKey?: string;
   onCancel: () => void;
   onSave: (values: Record<string, unknown>) => void | Promise<void>;
 }) {
@@ -182,6 +186,7 @@ function EditorDrawer({
   const [busy, setBusy] = useState(false);
 
   const folder = folderKey ? String(values[folderKey] ?? "") : "";
+  const category = categoryKey ? String(values[categoryKey] ?? "") : "";
 
   return (
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur flex items-stretch justify-end" onClick={onCancel}>
@@ -211,12 +216,14 @@ function EditorDrawer({
                   value={(values[f.key] as string) ?? ""}
                   onChange={(v) => setValues((s) => ({ ...s, [f.key]: v }))}
                   folder={folder}
+                  category={category}
                 />
               ) : f.type === "images" ? (
                 <MultiImageInput
                   value={(values[f.key] as string) ?? "[]"}
                   onChange={(v) => setValues((s) => ({ ...s, [f.key]: v }))}
                   folder={folder}
+                  category={category}
                 />
               ) : f.type === "textarea" || f.type === "json" ? (
                 <textarea

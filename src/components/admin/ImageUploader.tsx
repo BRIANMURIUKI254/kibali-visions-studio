@@ -8,10 +8,12 @@ export function SingleImageInput({
   value,
   onChange,
   folder,
+  category,
 }: {
   value: string;
   onChange: (v: string) => void;
   folder: string;
+  category?: string;
 }) {
   const [busy, setBusy] = useState(false);
 
@@ -19,7 +21,7 @@ export function SingleImageInput({
     if (!files?.[0]) return;
     setBusy(true);
     try {
-      const url = await uploadPortfolioFile(folder || "uncategorized", files[0]);
+      const url = await uploadPortfolioFile(folder || "uncategorized", files[0], category);
       onChange(url);
       toast.success("Uploaded");
     } catch (e) {
@@ -65,10 +67,12 @@ export function MultiImageInput({
   value,
   onChange,
   folder,
+  category,
 }: {
   value: string; // JSON string array
   onChange: (v: string) => void;
   folder: string;
+  category?: string;
 }) {
   const [busy, setBusy] = useState(false);
 
@@ -90,7 +94,7 @@ export function MultiImageInput({
     try {
       const safeFolder = folder || "uncategorized";
       const uploads = await Promise.all(
-        Array.from(files).map((f) => uploadPortfolioFile(safeFolder, f)),
+        Array.from(files).map((f) => uploadPortfolioFile(safeFolder, f, category)),
       );
       setUrls([...urls, ...uploads]);
       toast.success(`${uploads.length} uploaded`);
@@ -101,11 +105,13 @@ export function MultiImageInput({
     }
   }
 
+  const folderPath = [category, folder].filter(Boolean).join(" / ") || "(set category + folder first)";
+
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between flex-wrap gap-3">
         <p className="text-xs text-muted-foreground">
-          <span className="text-gold">Folder:</span> portfolio / {folder || "(set title/slug first)"}
+          <span className="text-gold">Folder:</span> portfolio / {folderPath}
         </p>
         <label className="cursor-pointer inline-flex items-center gap-2 border border-border hover:border-gold hover:text-gold px-4 py-3 text-[10px] tracking-widest-luxe uppercase">
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}

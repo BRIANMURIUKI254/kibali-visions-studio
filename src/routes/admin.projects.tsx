@@ -7,6 +7,7 @@ export const Route = createFileRoute("/admin/projects")({
       table="projects"
       title="Projects"
       folderKey="slug"
+      categoryKey="category"
       listColumns={[
         { key: "title", label: "Title" },
         { key: "category", label: "Category" },
