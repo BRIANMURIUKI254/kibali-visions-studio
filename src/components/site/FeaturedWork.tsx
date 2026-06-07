@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { SectionHeading } from "./SectionHeading";
 
 // Editorial photography by real photographers (Unsplash CDN).
