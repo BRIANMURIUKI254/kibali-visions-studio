@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { SectionHeading } from "./SectionHeading";
 
 // Editorial photography by real photographers (Unsplash CDN).
@@ -55,12 +56,12 @@ export function FeaturedWork() {
               </>
             }
           />
-          <a
-            href="#"
+          <Link
+            to="/portfolio"
             className="text-xs tracking-widest-luxe uppercase text-muted-foreground hover:text-gold transition-colors"
           >
             View all →
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[260px] md:auto-rows-[300px] gap-4 md:gap-6">
