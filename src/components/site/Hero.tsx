@@ -84,7 +84,7 @@ export function Hero() {
               </span>
             </div>
 
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-foreground">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-foreground">
               {current.line1}
               <br />
               <span className="italic font-light text-gradient-gold">{current.accent}</span>
