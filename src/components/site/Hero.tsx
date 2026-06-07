@@ -67,7 +67,7 @@ export function Hero() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="relative z-10 h-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-center">
+      <div className="relative z-10 h-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-center pt-24 md:pt-32">
         <AnimatePresence mode="wait">
           <motion.div
             key={idx}
